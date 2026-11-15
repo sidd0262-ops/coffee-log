@@ -287,7 +287,7 @@ th { color: var(--text-2); font-weight: 500; }
         </select>
       </label>
       <label class="f">시간 <input type="time" id="time"></label>
-      <label class="f">용량(ml) <input type="number" id="ml" min="0" step="10" value="355" inputmode="numeric"></label>
+      <label class="f">용량(ml) <input type="number" id="ml" min="0" step="10" value="250" inputmode="numeric"></label>
     </div>
     <div class="row" style="margin-top:10px">
       <div class="seg" role="group" aria-label="온도">
@@ -443,11 +443,13 @@ th { color: var(--text-2); font-weight: 500; }
     temp = b.dataset.temp;
     document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   }));
+  const DEFAULT_ML = 250;
   $('add').addEventListener('click', () => {
     const d = day(sel);
     d.cups.push({ type: $('type').value, temp, time: $('time').value, ml: Number($('ml').value) || 0 });
     d.cups.sort((a, b) => (a.time || '').localeCompare(b.time || ''));
     delete d.none;
+    $('ml').value = DEFAULT_ML; // 다음 잔은 다시 기본 용량에서 시작
     db[sel] = d; save(); render();
   });
   $('none').addEventListener('click', () => {
