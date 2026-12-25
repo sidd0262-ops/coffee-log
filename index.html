@@ -299,7 +299,7 @@ th { color: var(--text-2); font-weight: 500; }
       <button class="btn primary" id="add" type="button" style="margin-left:auto">＋ 잔 추가</button>
     </div>
     <button class="btn none-btn" id="none" type="button" aria-pressed="false">🚫 이날은 섭취 안 함</button>
-    <button class="btn none-btn skip-btn" id="skip" type="button" aria-pressed="false">🌬️🍃 기록 패스</button>
+    <button class="btn none-btn skip-btn" id="skip" type="button" aria-pressed="false">🌬️ 기록 패스</button>
     <ul class="cups" id="cups"></ul>
     <div class="summary" id="summary"></div>
 
@@ -512,8 +512,8 @@ th { color: var(--text-2); font-weight: 500; }
     const noneBtn = $('none'); noneBtn.setAttribute('aria-pressed', String(!!d.none));
     noneBtn.textContent = d.none ? '✓ 이날은 섭취 안 함 (다시 누르면 취소)' : '🚫 이날은 섭취 안 함';
     const skipBtn = $('skip'); skipBtn.setAttribute('aria-pressed', String(!!d.skip));
-    skipBtn.textContent = d.skip ? '✓ 기록 패스한 날 (다시 누르면 취소)' : '🌬️🍃 기록 패스';
-    $('summary').innerHTML = d.skip ? '<span class="tag">🌬️🍃 기록 패스한 날 · 평균에서 제외</span>' : d.none ? '<span class="tag ok">✓ 커피를 마시지 않은 날 · 0잔</span>' : n
+    skipBtn.textContent = d.skip ? '✓ 기록 패스한 날 (다시 누르면 취소)' : '🌬️ 기록 패스';
+    $('summary').innerHTML = d.skip ? '<span class="tag">🌬️ 기록 패스한 날 · 평균에서 제외</span>' : d.none ? '<span class="tag ok">✓ 커피를 마시지 않은 날 · 0잔</span>' : n
       ? `<span class="tag">총 잔 수: ${n}잔</span><span class="tag">총 ${ml}ml</span>` +
         (n <= goalCfg.cups ? `<span class="tag ok">✓ ${goalCfg.cups}잔 이하 목표 달성</span>` : `<span class="tag warn">${goalCfg.cups}잔 초과</span>`) +
         (d.cups.some(c => late(c.time)) ? `<span class="tag warn">${fmtTime(goalCfg.cut)} 이후 섭취</span>` : '')
@@ -565,7 +565,7 @@ th { color: var(--text-2); font-weight: 500; }
         html += `<span class="ev${warn ? ' warn' : ''}">☕ ${n}잔</span>`;
       }
       else if (d.none) html += '<span class="ev sleep">🚫 0잔</span>';
-      else if (d.skip) html += '<span class="ev skip">🍃 패스</span>';
+      else if (d.skip) html += '<span class="ev skip">🌬️ 패스</span>';
       if (d.sleep != null) html += `<span class="ev sleep">😴 ${d.sleep}</span>`;
       b.innerHTML = html;
       b.setAttribute('aria-label', `${dt.getMonth() + 1}월 ${dt.getDate()}일${n ? `, ${n}잔` : d.none ? ', 섭취 안 함' : d.skip ? ', 기록 패스' : ''}`);
